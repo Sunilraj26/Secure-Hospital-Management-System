@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Doctor Management Portal</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <section class="hero-panel">
+        <div class="hero-content">
+          <p class="eyebrow">Secure practice management</p>
+          <h1>Doctor Management Portal</h1>
+          <p>
+            Coordinate appointments, update patient records, and keep your team aligned from one secure login.
+          </p>
+          <ul class="feature-list">
+            <li>Real-time appointment overview</li>
+            <li>Instant patient record access</li>
+            <li>Digital prescriptions and follow-ups</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <img src="doctor.jpg" alt="Doctor illustration" />
+        </div>
+      </section>
+
+      <section class="form-panel">
+        <div class="brand">MediFlow</div>
+
+        <div id="loginView">
+          <h2>Welcome back</h2>
+          <p class="subtitle">Sign in to manage your clinic dashboard.</p>
+
+          <form id="loginForm" novalidate>
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" placeholder="doctor@clinic.com" required />
+
+            <label for="password">Password</label>
+            <div class="password-field">
+              <input id="password" name="password" type="password" placeholder="Enter password" required />
+              <button type="button" class="toggle-password" data-target="password" aria-label="Show password">👁</button>
+            </div>
+
+            <div class="form-row">
+              <label class="checkbox-row" for="remember">
+                <input id="remember" type="checkbox" />
+                Remember me
+              </label>
+              <a href="#" id="forgotPasswordLink">Forgot password?</a>
+            </div>
+
+            <button type="submit">Sign In</button>
+          </form>
+
+          <p id="statusMessage" class="status" aria-live="polite"></p>
+          <p class="switch-link">
+            New here?
+            <a href="#" id="createAccountLink">Create account</a>
+          </p>
+        </div>
+
+        <div id="signupView" class="hidden">
+          <h2>Create account</h2>
+          <p class="subtitle">Register your clinic account to get started.</p>
+
+          <form id="signupForm" novalidate>
+            <label for="signupName">Full name</label>
+            <input id="signupName" name="signupName" type="text" placeholder="Dr. Asha Kumar" required />
+
+            <label for="signupEmail">Email address</label>
+            <input id="signupEmail" name="signupEmail" type="email" placeholder="doctor@clinic.com" required />
+
+            <label for="signupPassword">Password</label>
+            <div class="password-field">
+              <input id="signupPassword" name="signupPassword" type="password" placeholder="Create a password" required />
+              <button type="button" class="toggle-password" data-target="signupPassword" aria-label="Show password">👁</button>
+            </div>
+
+            <label for="confirmPassword">Confirm password</label>
+            <div class="password-field">
+              <input id="confirmPassword" name="confirmPassword" type="password" placeholder="Re-enter password" required />
+              <button type="button" class="toggle-password" data-target="confirmPassword" aria-label="Show password">👁</button>
+            </div>
+
+            <button type="submit">Create account</button>
+          </form>
+
+          <p id="signupStatus" class="status" aria-live="polite"></p>
+          <button type="button" id="backToLoginFromSignup" class="secondary-btn">Back to login</button>
+        </div>
+
+        <div id="resetView" class="hidden">
+          <h2>Reset your password</h2>
+          <p class="subtitle">Enter your email or mobile number and we’ll send a secure reset link.</p>
+
+          <form id="resetForm" novalidate>
+            <label for="recoveryMethod">Recovery method</label>
+            <select id="recoveryMethod" name="recoveryMethod">
+              <option value="email">Email</option>
+              <option value="mobile">Mobile number</option>
+            </select>
+
+            <label for="resetIdentifier">Email or mobile number</label>
+            <input id="resetIdentifier" name="resetIdentifier" type="text" placeholder="doctor@clinic.com or +91 98765 43210" required />
+
+            <button type="submit">Send reset link</button>
+          </form>
+
+          <p id="resetStatus" class="status" aria-live="polite"></p>
+          <button type="button" id="backToLogin" class="secondary-btn">Back to login</button>
+        </div>
+      </section>
+    </div>
+
+    <section id="dashboard" class="dashboard hidden" aria-live="polite">
+      <div class="dashboard-header">
+        <div>
+          <p class="eyebrow">Good morning</p>
+          <h2>Dr. Asha Kumar</h2>
+        </div>
+        <div class="dashboard-actions">
+          <a href="add-doctor.html" class="ghost-btn">Browse Doctors</a>
+          <button type="button" class="ghost-btn">+ New Appointment</button>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <article class="card">
+          <p>Today’s appointments</p>
+          <strong>12</strong>
+        </article>
+        <article class="card">
+          <p>Pending follow-ups</p>
+          <strong>4</strong>
+        </article>
+        <article class="card">
+          <p>Lab reports</p>
+          <strong>8</strong>
+        </article>
+        <article class="card">
+          <p>Patient records</p>
+          <strong>128</strong>
+          <a href="patient-records.html" class="card-link">Browse records →</a>
+        </article>
+      </div>
+
+      <div class="schedule">
+        <h3>Upcoming visits</h3>
+        <ul>
+          <li>09:00 — Maya Chen · Cardiology</li>
+          <li>11:30 — David Singh · Orthopedics</li>
+          <li>14:00 — Sara Lopez · Pediatrics</li>
+        </ul>
+      </div>
+    </section>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Doctor Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="dashboard-layout">
+      <aside class="sidebar">
+        <div class="sidebar-brand">MediFlow</div>
+        <nav class="sidebar-nav">
+          <a href="add-doctor.html" class="nav-item">👨‍⚕️ Add Doctor</a>
+          <a href="appointments.html" class="nav-item">📅 Appointments</a>
+          <a href="doctor-profile.html" class="nav-item active" onclick="event.preventDefault(); window.location.href='doctor-profile.html';">👤 Doctor Profile</a>
+          <a href="connected-lab.html" class="nav-item" onclick="event.preventDefault(); window.location.href='connected-lab.html';">🧪 Connected Lab</a>
+          <a href="patient-records.html" class="nav-item">🗂️ Patient Records</a>
+          <a href="doctor-reports.html" class="nav-item">📄 Doctor Reports</a>
+          <a href="settings.html" class="nav-item">⚙️ Settings</a>
+          <a href="index.html" class="nav-item">🚪 Logout</a>
+        </nav>
+      </aside>
+
+      <main class="dashboard-page">
+        <header class="dashboard-topbar">
+          <div>
+            <p class="eyebrow">Welcome back</p>
+            <h1>Doctor Dashboard</h1>
+          </div>
+          <div class="topbar-actions">
+            <a href="index.html" class="secondary-btn">Logout</a>
+          </div>
+        </header>
+
+        <section class="dashboard-summary">
+          <article class="card highlight-card primary-stat">
+            <p>Today’s appointments</p>
+            <strong>12</strong>
+            <span>+3 from yesterday</span>
+          </article>
+          <article class="card highlight-card">
+            <p>Pending prescriptions</p>
+            <strong>4</strong>
+            <span>2 need review</span>
+          </article>
+          <article class="card highlight-card">
+            <p>Patient follow-ups</p>
+            <strong>8</strong>
+            <span>3 high priority</span>
+          </article>
+          <article class="card highlight-card primary-stat">
+            <p>Patient records</p>
+            <strong>128</strong>
+            <a href="patient-records.html" class="card-link">Browse records →</a>
+          </article>
+        </section>
+
+        <section class="dashboard-grid">
+          <article class="panel-card">
+            <div class="panel-title-row">
+              <h3>Upcoming visits</h3>
+              <span class="pill">Today</span>
+            </div>
+            <ul>
+              <li><strong>09:00</strong> — Maya Chen · Cardiology</li>
+              <li><strong>11:30</strong> — David Singh · Orthopedics</li>
+              <li><strong>14:00</strong> — Sara Lopez · Pediatrics</li>
+            </ul>
+          </article>
+
+          <article class="panel-card">
+            <div class="panel-title-row">
+              <h3>Patient insights</h3>
+              <span class="pill">Live</span>
+            </div>
+            <ul>
+              <li>12 new reports uploaded</li>
+              <li>3 lab results pending review</li>
+              <li>2 urgent consultations</li>
+            </ul>
+          </article>
+        </section>
+      </main>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Doctor Profile</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="dashboard-layout">
+      <aside class="sidebar">
+        <div class="sidebar-brand">MediFlow</div>
+        <nav class="sidebar-nav">
+          <a href="add-doctor.html" class="nav-item">👨‍⚕️ Add Doctor</a>
+          <a href="appointments.html" class="nav-item">📅 Appointments</a>
+          <a href="doctor-profile.html" class="nav-item active" onclick="event.preventDefault(); window.location.href='doctor-profile.html';">👤 Doctor Profile</a>
+          <a href="connected-lab.html" class="nav-item">🧪 Connected Lab</a>
+          <a href="patient-records.html" class="nav-item">🗂️ Patient Records</a>
+          <a href="doctor-reports.html" class="nav-item">📄 Doctor Reports</a>
+          <a href="settings.html" class="nav-item">⚙️ Settings</a>
+          <a href="index.html" class="nav-item">🚪 Logout</a>
+        </nav>
+      </aside>
+
+      <main class="dashboard-page">
+        <header class="dashboard-topbar">
+          <div>
+            <p class="eyebrow">Doctor management</p>
+            <h1>Doctor Profile</h1>
+          </div>
+          <a href="doctor-dashboard.html" class="secondary-btn">Back to Dashboard</a>
+        </header>
+
+        <section class="form-card profile-card">
+          <div class="profile-header">
+            <div class="profile-photo">DR</div>
+            <div>
+              <h2 id="profileName">Dr. Asha Kumar</h2>
+              <p id="profileTitle">Cardiology Specialist</p>
+            </div>
+          </div>
+
+          <div id="profileView">
+            <div class="profile-grid">
+              <div>
+                <label>Doctor ID</label>
+                <p id="doctorId">D-101</p>
+              </div>
+              <div>
+                <label>Name</label>
+                <p id="doctorName">Dr. Asha Kumar</p>
+              </div>
+              <div>
+                <label>Department</label>
+                <p id="doctorDepartment">Cardiology</p>
+              </div>
+              <div>
+                <label>Qualification</label>
+                <p id="doctorQualification">MD, DM</p>
+              </div>
+              <div>
+                <label>Experience</label>
+                <p id="doctorExperience">12 Years</p>
+              </div>
+              <div>
+                <label>Contact Number</label>
+                <p id="doctorContact">+91 98765 43210</p>
+              </div>
+              <div>
+                <label>Email</label>
+                <p id="doctorEmail">doctor@clinic.com</p>
+              </div>
+              <div>
+                <label>Address</label>
+                <p id="doctorAddress">42, River View Street, Bengaluru</p>
+              </div>
+            </div>
+          </div>
+
+          <form id="editProfileForm" class="stacked-form hidden">
+            <div class="form-grid">
+              <div>
+                <label for="editDoctorId">Doctor ID</label>
+                <input id="editDoctorId" type="text" value="D-101" />
+              </div>
+              <div>
+                <label for="editDoctorName">Name</label>
+                <input id="editDoctorName" type="text" value="Dr. Asha Kumar" />
+              </div>
+              <div>
+                <label for="editDepartment">Department</label>
+                <input id="editDepartment" type="text" value="Cardiology" />
+              </div>
+              <div>
+                <label for="editQualification">Qualification</label>
+                <input id="editQualification" type="text" value="MD, DM" />
+              </div>
+              <div>
+                <label for="editExperience">Experience</label>
+                <input id="editExperience" type="text" value="12 Years" />
+              </div>
+              <div>
+                <label for="editContact">Contact Number</label>
+                <input id="editContact" type="text" value="+91 98765 43210" />
+              </div>
+              <div>
+                <label for="editEmail">Email</label>
+                <input id="editEmail" type="email" value="doctor@clinic.com" />
+              </div>
+              <div>
+                <label for="editAddress">Address</label>
+                <input id="editAddress" type="text" value="42, River View Street, Bengaluru" />
+              </div>
+            </div>
+            <div class="action-row">
+              <button type="submit">Save Changes</button>
+              <button type="button" class="secondary-btn" id="cancelEditBtn">Cancel</button>
+            </div>
+          </form>
+
+          <form id="changePasswordForm" class="stacked-form hidden">
+            <div class="form-grid">
+              <div>
+                <label for="currentPassword">Current Password</label>
+                <input id="currentPassword" type="password" placeholder="Enter current password" required />
+              </div>
+              <div>
+                <label for="newPassword">New Password</label>
+                <input id="newPassword" type="password" placeholder="Enter new password" required />
+              </div>
+              <div>
+                <label for="confirmPassword">Confirm Password</label>
+                <input id="confirmPassword" type="password" placeholder="Re-enter new password" required />
+              </div>
+            </div>
+            <p id="passwordStatus" class="status" aria-live="polite"></p>
+            <div class="action-row">
+              <button type="submit">Update Password</button>
+              <button type="button" class="secondary-btn" id="cancelPasswordBtn">Cancel</button>
+            </div>
+          </form>
+
+          <div class="action-row" id="profileActions">
+            <button type="button" id="editProfileBtn">Edit Profile</button>
+            <button type="button" class="secondary-btn" id="changePasswordBtn">Change Password</button>
+          </div>
+        </section>
+
+        <script>
+          const profileView = document.getElementById('profileView');
+          const editProfileForm = document.getElementById('editProfileForm');
+          const changePasswordForm = document.getElementById('changePasswordForm');
+          const editProfileBtn = document.getElementById('editProfileBtn');
+          const changePasswordBtn = document.getElementById('changePasswordBtn');
+          const cancelEditBtn = document.getElementById('cancelEditBtn');
+          const cancelPasswordBtn = document.getElementById('cancelPasswordBtn');
+          const profileActions = document.getElementById('profileActions');
+          const passwordStatus = document.getElementById('passwordStatus');
+
+          editProfileBtn.addEventListener('click', () => {
+            profileView.classList.add('hidden');
+            editProfileForm.classList.remove('hidden');
+            changePasswordForm.classList.add('hidden');
+            profileActions.classList.add('hidden');
+            passwordStatus.textContent = '';
+          });
+
+          changePasswordBtn.addEventListener('click', () => {
+            profileView.classList.add('hidden');
+            editProfileForm.classList.add('hidden');
+            changePasswordForm.classList.remove('hidden');
+            profileActions.classList.add('hidden');
+            passwordStatus.textContent = '';
+          });
+
+          cancelEditBtn.addEventListener('click', () => {
+            profileView.classList.remove('hidden');
+            editProfileForm.classList.add('hidden');
+            profileActions.classList.remove('hidden');
+          });
+
+          cancelPasswordBtn.addEventListener('click', () => {
+            profileView.classList.remove('hidden');
+            changePasswordForm.classList.add('hidden');
+            profileActions.classList.remove('hidden');
+            passwordStatus.textContent = '';
+          });
+
+          editProfileForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            document.getElementById('profileName').textContent = document.getElementById('editDoctorName').value;
+            document.getElementById('profileTitle').textContent = 'Updated Profile';
+            document.getElementById('doctorId').textContent = document.getElementById('editDoctorId').value;
+            document.getElementById('doctorName').textContent = document.getElementById('editDoctorName').value;
+            document.getElementById('doctorDepartment').textContent = document.getElementById('editDepartment').value;
+            document.getElementById('doctorQualification').textContent = document.getElementById('editQualification').value;
+            document.getElementById('doctorExperience').textContent = document.getElementById('editExperience').value;
+            document.getElementById('doctorContact').textContent = document.getElementById('editContact').value;
+            document.getElementById('doctorEmail').textContent = document.getElementById('editEmail').value;
+            document.getElementById('doctorAddress').textContent = document.getElementById('editAddress').value;
+
+            profileView.classList.remove('hidden');
+            editProfileForm.classList.add('hidden');
+            profileActions.classList.remove('hidden');
+          });
+
+          changePasswordForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const currentPassword = document.getElementById('currentPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (!currentPassword || !newPassword || !confirmPassword) {
+              passwordStatus.textContent = 'Please fill in all password fields.';
+              passwordStatus.className = 'status';
+              return;
+            }
+
+            if (newPassword.length < 6) {
+              passwordStatus.textContent = 'New password must be at least 6 characters.';
+              passwordStatus.className = 'status';
+              return;
+            }
+
+            if (newPassword !== confirmPassword) {
+              passwordStatus.textContent = 'New passwords do not match.';
+              passwordStatus.className = 'status';
+              return;
+            }
+
+            passwordStatus.textContent = 'Password changed successfully.';
+            passwordStatus.className = 'status success';
+            changePasswordForm.reset();
+            setTimeout(() => {
+              profileView.classList.remove('hidden');
+              changePasswordForm.classList.add('hidden');
+              profileActions.classList.remove('hidden');
+              passwordStatus.textContent = '';
+            }, 1200);
+          });
+        </script>
+      </main>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

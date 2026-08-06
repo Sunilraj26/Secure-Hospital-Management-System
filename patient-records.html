@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Patient Records</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="dashboard-layout">
+      <aside class="sidebar">
+        <div class="sidebar-brand">MediFlow</div>
+        <nav class="sidebar-nav">
+          <a href="add-doctor.html" class="nav-item">👨‍⚕️ Add Doctor</a>
+          <a href="appointments.html" class="nav-item">📅 Appointments</a>
+          <a href="doctor-profile.html" class="nav-item">👤 Doctor Profile</a>
+          <a href="connected-lab.html" class="nav-item">🧪 Connected Lab</a>
+          <a href="patient-records.html" class="nav-item active">🗂️ Patient Records</a>
+          <a href="doctor-reports.html" class="nav-item">📄 Doctor Reports</a>
+          <a href="settings.html" class="nav-item">⚙️ Settings</a>
+          <a href="index.html" class="nav-item">🚪 Logout</a>
+        </nav>
+      </aside>
+
+      <main class="dashboard-page">
+        <header class="dashboard-topbar">
+          <div>
+            <p class="eyebrow">Doctor management</p>
+            <h1>Patient Records</h1>
+          </div>
+          <a href="doctor-dashboard.html" class="secondary-btn">Back to Dashboard</a>
+        </header>
+
+        <section class="form-card">
+          <div class="appointments-toolbar">
+            <input id="searchPatient" type="text" placeholder="Search patient" />
+            <button type="button" class="secondary-btn" id="addPatientBtn">+ Add Patient</button>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Patient ID</th>
+                  <th>Patient Name</th>
+                  <th>Age</th>
+                  <th>Condition</th>
+                  <th>Last Visit</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="patientTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="form-card detail-card">
+          <h3>Patient Details</h3>
+          <div id="patientDetails">Select a patient to view details.</div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const patients = [
+        { id: 'P-101', name: 'Maya Chen', age: 34, condition: 'Cardiology', lastVisit: '2026-08-01', status: 'Active' },
+        { id: 'P-102', name: 'David Singh', age: 45, condition: 'Orthopedics', lastVisit: '2026-08-02', status: 'Active' },
+        { id: 'P-103', name: 'Sara Lopez', age: 9, condition: 'Pediatrics', lastVisit: '2026-07-28', status: 'Follow-up' },
+        { id: 'P-104', name: 'Rahul Verma', age: 58, condition: 'Neurology', lastVisit: '2026-07-25', status: 'Active' },
+        { id: 'P-105', name: 'Aisha Khan', age: 29, condition: 'Dermatology', lastVisit: '2026-08-03', status: 'New' }
+      ];
+
+      const tableBody = document.getElementById('patientTableBody');
+      const searchInput = document.getElementById('searchPatient');
+      const detailsBox = document.getElementById('patientDetails');
+
+      function renderPatients(filter) {
+        const term = (filter || '').toLowerCase();
+        const rows = patients
+          .filter((p) => !term || p.name.toLowerCase().includes(term) || p.id.toLowerCase().includes(term))
+          .map(
+            (p) =>
+              `<tr>
+                <td>${p.id}</td>
+                <td>${p.name}</td>
+                <td>${p.age}</td>
+                <td>${p.condition}</td>
+                <td>${p.lastVisit}</td>
+                <td>${p.status}</td>
+                <td><button type="button" class="secondary-btn" data-patient="${p.id}">View</button></td>
+              </tr>`
+          )
+          .join('');
+        tableBody.innerHTML = rows || '<tr><td colspan="7">No patients found.</td></tr>';
+
+        tableBody.querySelectorAll('[data-patient]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const patient = patients.find((p) => p.id === btn.dataset.patient);
+            if (patient) {
+              detailsBox.innerHTML = `<strong>${patient.name}</strong> (${patient.id}) — ${patient.condition} · Age ${patient.age}<br>Last visit: ${patient.lastVisit} · Status: ${patient.status}`;
+            }
+          });
+        });
+      }
+
+      searchInput.addEventListener('input', () => renderPatients(searchInput.value));
+
+      document.getElementById('addPatientBtn').addEventListener('click', () => {
+        detailsBox.innerHTML = 'Add patient form coming soon.';
+      });
+
+      renderPatients();
+
+      const selectedPatient = new URLSearchParams(window.location.search).get('patient');
+      if (selectedPatient) {
+        const patient = patients.find((p) => p.name.toLowerCase() === selectedPatient.toLowerCase());
+        if (patient) {
+          searchInput.value = patient.name;
+          renderPatients(patient.name);
+          detailsBox.innerHTML = `<strong>${patient.name}</strong> (${patient.id}) — ${patient.condition} · Age ${patient.age}<br>Last visit: ${patient.lastVisit} · Status: ${patient.status}`;
+        }
+      }
+    </script>
+    <script src="script.js"></script>
+  </body>
+</html>

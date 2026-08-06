@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Doctor Reports</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="dashboard-layout">
+      <aside class="sidebar">
+        <div class="sidebar-brand">MediFlow</div>
+        <nav class="sidebar-nav">
+          <a href="add-doctor.html" class="nav-item">👨‍⚕️ Add Doctor</a>
+          <a href="appointments.html" class="nav-item">📅 Appointments</a>
+          <a href="doctor-profile.html" class="nav-item">👤 Doctor Profile</a>
+          <a href="connected-lab.html" class="nav-item">🧪 Connected Lab</a>
+          <a href="patient-records.html" class="nav-item">🗂️ Patient Records</a>
+          <a href="doctor-reports.html" class="nav-item active">📄 Doctor Reports</a>
+          <a href="settings.html" class="nav-item">⚙️ Settings</a>
+          <a href="index.html" class="nav-item">🚪 Logout</a>
+        </nav>
+      </aside>
+
+      <main class="dashboard-page">
+        <header class="dashboard-topbar">
+          <div>
+            <p class="eyebrow">Doctor management</p>
+            <h1>Doctor Reports</h1>
+          </div>
+          <a href="doctor-dashboard.html" class="secondary-btn">Back to Dashboard</a>
+        </header>
+
+        <section class="form-card report-card">
+          <div class="report-summary">
+            <article class="card highlight-card">
+              <p>Daily Patients</p>
+              <strong>24</strong>
+            </article>
+            <article class="card highlight-card">
+              <p>Weekly Report</p>
+              <strong>128</strong>
+            </article>
+            <article class="card highlight-card">
+              <p>Monthly Report</p>
+              <strong>540</strong>
+            </article>
+          </div>
+
+          <div class="report-actions">
+            <button type="button" id="downloadReportBtn">Download PDF</button>
+            <button type="button" class="secondary-btn" id="printReportBtn">Print Report</button>
+          </div>
+
+          <div class="report-history">
+            <h3>Prescription History</h3>
+            <div class="table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Patient</th>
+                    <th>Prescription</th>
+                    <th>Date</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><a href="patient-records.html?patient=Maya Chen" class="patient-link">Maya Chen</a></td>
+                    <td>Cardiac Medication</td>
+                    <td>2026-08-01</td>
+                  </tr>
+                  <tr>
+                    <td><a href="patient-records.html?patient=David Singh" class="patient-link">David Singh</a></td>
+                    <td>Orthopedic Care</td>
+                    <td>2026-08-02</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      document.getElementById('downloadReportBtn').addEventListener('click', () => {
+        const reportContent = 'Doctor Report\nDaily Patients: 24\nWeekly Report: 128\nMonthly Report: 540\nPrescription History: Maya Chen, David Singh';
+        const blob = new Blob([reportContent], { type: 'application/pdf' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = 'doctor-report.pdf';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(link.href);
+      });
+
+      document.getElementById('printReportBtn').addEventListener('click', () => {
+        window.print();
+      });
+    </script>
+    <script src="script.js"></script>
+  </body>
+</html>

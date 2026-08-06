@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Connected Lab</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="dashboard-layout">
+      <aside class="sidebar">
+        <div class="sidebar-brand">MediFlow</div>
+        <nav class="sidebar-nav">
+          <a href="add-doctor.html" class="nav-item">👨‍⚕️ Add Doctor</a>
+          <a href="appointments.html" class="nav-item">📅 Appointments</a>
+          <a href="doctor-profile.html" class="nav-item">👤 Doctor Profile</a>
+          <a href="connected-lab.html" class="nav-item active">🧪 Connected Lab</a>
+          <a href="patient-records.html" class="nav-item">🗂️ Patient Records</a>
+          <a href="doctor-reports.html" class="nav-item">📄 Doctor Reports</a>
+          <a href="settings.html" class="nav-item">⚙️ Settings</a>
+          <a href="index.html" class="nav-item">🚪 Logout</a>
+        </nav>
+      </aside>
+
+      <main class="dashboard-page">
+        <header class="dashboard-topbar">
+          <div>
+            <p class="eyebrow">Doctor management</p>
+            <h1>Connected Lab</h1>
+          </div>
+          <a href="doctor-dashboard.html" class="secondary-btn">Back to Dashboard</a>
+        </header>
+
+        <section class="form-card">
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Lab Name</th>
+                  <th>Patient Name</th>
+                  <th>Test Request</th>
+                  <th>Request Date</th>
+                  <th>Test Status</th>
+                  <th>Report Received</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>CityPath Diagnostics</td>
+                  <td>Maya Chen</td>
+                  <td>Cardiac Biomarkers</td>
+                  <td>2026-08-01</td>
+                  <td>Completed</td>
+                  <td>Yes</td>
+                  <td><button type="button" class="download-btn">Download Report</button></td>
+                </tr>
+                <tr>
+                  <td>CityPath Diagnostics</td>
+                  <td>David Singh</td>
+                  <td>Blood Panel</td>
+                  <td>2026-08-02</td>
+                  <td>Pending</td>
+                  <td>No</td>
+                  <td>—</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      document.querySelectorAll('.download-btn').forEach((button) => {
+        button.addEventListener('click', () => {
+          const reportContent = 'Lab Report\nPatient: Maya Chen\nTest Request: Cardiac Biomarkers\nStatus: Completed\nReport Received: Yes';
+          const blob = new Blob([reportContent], { type: 'text/plain' });
+          const link = document.createElement('a');
+          link.href = URL.createObjectURL(blob);
+          link.download = 'lab-report.txt';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          URL.revokeObjectURL(link.href);
+        });
+      });
+    </script>
+    <script src="script.js"></script>
+  </body>
+</html>

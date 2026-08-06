@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Appointments</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="dashboard-layout">
+      <aside class="sidebar">
+        <div class="sidebar-brand">MediFlow</div>
+        <nav class="sidebar-nav">
+          <a href="add-doctor.html" class="nav-item">👨‍⚕️ Add Doctor</a>
+          <a href="appointments.html" class="nav-item active">📅 Appointments</a>
+          <a href="doctor-profile.html" class="nav-item" onclick="event.preventDefault(); window.location.href='doctor-profile.html';">👤 Doctor Profile</a>
+          <a href="connected-lab.html" class="nav-item">🧪 Connected Lab</a>
+          <a href="patient-records.html" class="nav-item">🗂️ Patient Records</a>
+          <a href="doctor-reports.html" class="nav-item">📄 Doctor Reports</a>
+          <a href="settings.html" class="nav-item">⚙️ Settings</a>
+          <a href="index.html" class="nav-item">🚪 Logout</a>
+        </nav>
+      </aside>
+
+      <main class="dashboard-page">
+        <header class="dashboard-topbar">
+          <div>
+            <p class="eyebrow">Doctor management</p>
+            <h1>Appointments</h1>
+          </div>
+          <a href="doctor-dashboard.html" class="secondary-btn">Back to Dashboard</a>
+        </header>
+
+        <section class="form-card">
+          <div class="appointments-toolbar">
+            <input id="searchAppointment" type="text" placeholder="Search Appointment" />
+            <input id="filterDate" type="date" />
+          </div>
+
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Appointment ID</th>
+                  <th>Patient Name</th>
+                  <th>Date</th>
+                  <th>Time</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="appointmentTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="form-card detail-card">
+          <h3>Appointment Details</h3>
+          <div id="appointmentDetails">Select an appointment to view details.</div>
+        </section>
+      </main>
+    </div>
+
+    <script src="appointments.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
